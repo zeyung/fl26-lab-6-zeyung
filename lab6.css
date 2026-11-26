@@ -46,8 +46,8 @@ h1 {
 }
 
 .loader-section:hover {
-    /* TODO: Add transform (e.g., translateY(-5px)) */
-    /* TODO: Add box-shadow */
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(30, 41, 59, 0.16);
 }
 
 h2 {
@@ -81,12 +81,18 @@ h2 {
 .spinner.active {
     opacity: 1;
     transform: scale(1);
-    /* TODO: Add animation property
-       Use: spin, var(--animation-duration), linear, infinite */
+    animation: spin var(--animation-duration) linear infinite;
 }
 
-/* TODO: Create @keyframes spin
-   Hint: Rotate from 0deg to 360deg using transform: rotate() */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
 
 /* ============ PROGRESS BAR LOADER ============ */
 .progress-wrapper {
@@ -114,8 +120,7 @@ h2 {
 
 .progress-fill {
     height: 100%;
-    /* TODO: Add background with linear-gradient
-       Use: var(--primary-color), var(--secondary-color) */
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     border-radius: 15px;
     width: 0%;
     transition: width 0.05s linear;
@@ -151,22 +156,27 @@ h2 {
 }
 
 .dots-loader.active .dot {
-    /* TODO: Add animation property
-       Use: bounce, 0.6s, ease-in-out, infinite */
+    animation: bounce 0.6s ease-in-out infinite;
 }
 
 .dots-loader.active .dot:nth-child(2) {
-    /* TODO: Add animation-delay (0.2s) */
+    animation-delay: 0.2s;
 }
 
 .dots-loader.active .dot:nth-child(3) {
-    /* TODO: Add animation-delay (0.4s) */
+    animation-delay: 0.4s;
 }
 
-/* TODO: Create @keyframes bounce
-   Hint:
-   - At 0% and 100%: translateY(0) scale(1)
-   - At 50%: translateY(-20px) scale(1.1) */
+@keyframes bounce {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.1);
+    }
+}
 
 /* ============ BUTTONS ============ */
 .controls {
